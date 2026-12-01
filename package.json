@@ -1,0 +1,93 @@
+{
+  "name": "geepresent",
+  "productName": "geePresent",
+  "version": "1.0.0",
+  "description": "Presentation editor that opens, edits, presents and saves PowerPoint (.pptx) files",
+  "main": "src/main.js",
+  "homepage": "https://github.com/Mwixy/geePresent",
+  "author": {
+    "name": "Mwixy",
+    "email": "137167320+Mwixy@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "icon": "electron scripts/make-icon.js",
+    "selftest": "electron . --selftest",
+    "dist": "electron-builder --linux deb AppImage",
+    "dist:deb": "electron-builder --linux deb",
+    "dist:win": "electron-builder --win nsis zip"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "material-symbols": "^0.27.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  },
+  "build": {
+    "appId": "org.geepresent.app",
+    "productName": "geePresent",
+    "files": [
+      "src/**/*",
+      "build/icons/**/*"
+    ],
+    "fileAssociations": [
+      {
+        "ext": "pptx",
+        "name": "PowerPoint Presentation",
+        "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+      }
+    ],
+    "linux": {
+      "target": [
+        "deb",
+        "AppImage"
+      ],
+      "category": "Office;Presentation",
+      "icon": "build/icons",
+      "executableName": "geepresent",
+      "maintainer": "Mwixy <137167320+Mwixy@users.noreply.github.com>",
+      "synopsis": "Presentation editor that opens and saves PowerPoint (.pptx) files",
+      "description": "geePresent opens, edits, presents and saves PowerPoint (.pptx) presentations, with themes, shapes, transitions and animations."
+    },
+    "deb": {
+      "packageCategory": "editors",
+      "priority": "optional"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "zip"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "geePresent",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "snap": {
+      "grade": "stable",
+      "confinement": "strict",
+      "summary": "Presentation editor that opens and saves PowerPoint (.pptx) files",
+      "base": "core22",
+      "plugs": [
+        "default"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mwixy/geePresent.git"
+  }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src * data: blob:; media-src * data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; object-src 'none'">
+  <title>geePresent</title>
+  <link rel="stylesheet" href="../../node_modules/material-symbols/outlined.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motion.css">
+</head>
+<body>
+  <div id="app">
+    <header id="titlebar">
+      <img class="tb-logo" src="logo.png" alt="">
+      <div class="qat">
+        <label class="autosave" title="AutoSave saves your file automatically every few seconds while you work"><span>AutoSave</span><span class="toggle" id="autosave"><span class="knob"></span><span class="tl">Off</span></span></label>
+        <button class="qb" data-cmd="save" title="Save (Ctrl+S)"><span class="ms">save</span></button>
+        <button class="qb" data-cmd="undo" id="qUndo" title="Undo (Ctrl+Z)"><span class="ms">undo</span></button>
+        <button class="qb caret" data-menu="undoList" title="Undo history"><span class="ms">arrow_drop_down</span></button>
+        <button class="qb" data-cmd="redo" id="qRedo" title="Redo (Ctrl+Y)"><span class="ms">redo</span></button>
+        <button class="qb" data-cmd="showFromStart" title="Start From Beginning (F5)"><span class="ms">slideshow</span></button>
+      </div>
+      <div class="tb-title" id="docTitle">Presentation1 - geePresent</div>
+      <div class="tb-search"><span class="ms">search</span><input id="tellMe" placeholder="Search" autocomplete="off" spellcheck="false"><div class="tell-results hidden" id="tellResults"></div></div>
+      <div class="tb-right">
+        <div class="avatar" id="avatar" title="Account"><span class="ms">person</span></div>
+        <button class="wc" id="wcMin" title="Minimize"><span class="ms">remove</span></button>
+        <button class="wc" id="wcMax" title="Restore Down"><span class="ms">filter_none</span></button>
+        <button class="wc close" id="wcClose" title="Close"><span class="ms">close</span></button>
+      </div>
+    </header>
+    <nav id="tabs"></nav>
+    <section id="ribbon"></section>
+    <div id="workspace">
+      <aside id="thumbs" tabindex="0"></aside>
+      <div id="thumbSplit" class="splitter"></div>
+      <main id="editorArea">
+        <div id="canvasWrap" tabindex="0"><div id="canvasPad"><div id="canvas"></div><div id="selLayer"></div></div></div>
+        <div id="notesSplit" class="splitter h"></div>
+        <div id="notesPane"><textarea id="notes" placeholder="Click to add notes" spellcheck="true"></textarea></div>
+      </main>
+      <aside id="sidePane" class="hidden"></aside>
+    </div>
+    <div id="sorter" class="hidden"></div>
+    <footer id="status">
+      <span id="stSlide">Slide 1 of 1</span>
+      <span id="stLang"></span>
+      <span id="stA11y"><span class="ms">accessibility_new</span> Accessibility: Good to go</span>
+      <span class="grow"></span>
+      <button class="sb" id="stNotes"><span class="ms">notes</span> Notes</button>
+      <button class="sb" id="stComments"><span class="ms">comment</span> Comments</button>
+      <button class="sb ico" data-view="normal" title="Normal"><span class="ms">splitscreen_left</span></button>
+      <button class="sb ico" data-view="sorter" title="Slide Sorter"><span class="ms">grid_view</span></button>
+      <button class="sb ico" data-view="reading" title="Reading View"><span class="ms">menu_book</span></button>
+      <button class="sb ico" data-cmd="showFromCurrent" title="Slide Show"><span class="ms">co_present</span></button>
+      <button class="sb ico" id="zOut" title="Zoom Out"><span class="ms">remove</span></button>
+      <input type="range" id="zoomSlider" min="10" max="400" value="100">
+      <button class="sb ico" id="zIn" title="Zoom In"><span class="ms">add</span></button>
+      <button class="sb" id="zPct" title="Zoom">100%</button>
+      <button class="sb ico" id="zFit" title="Fit slide to current window"><span class="ms">fit_screen</span></button>
+    </footer>
+  </div>
+  <div id="backstage" class="hidden"></div>
+  <div id="popups"></div>
+  <input type="file" id="fileInput" accept=".pptx" class="hidden">
+  <input type="file" id="mediaInput" class="hidden" multiple>
+  <script src="../../node_modules/jszip/dist/jszip.min.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/geometry.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/pptx-import.js"></script>
+  <script src="js/pptx-export.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/slideshow.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/ribbon.js"></script>
+  <script src="js/panes.js"></script>
+  <script src="js/backstage.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
