@@ -1,7 +1,7 @@
 {
   "name": "geepresent",
   "productName": "geePresent",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Presentation editor that opens, edits, presents and saves PowerPoint (.pptx) files",
   "main": "src/main.js",
   "homepage": "https://github.com/Mwixy/geePresent",
